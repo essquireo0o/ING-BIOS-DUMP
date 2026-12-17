@@ -1,51 +1,32 @@
-# ROM-BIOS Public — Windows BIOS Backup Tool
+# ING-BIOS-DUMP — Dump BIOS or UEFI to a ROM File on Windows
 
-Portable Windows x64 utility from Toughbook BIOS for saving BIOS/UEFI firmware and inspecting backup coverage.
+**ING-BIOS-DUMP** is a portable Windows x64 BIOS dump tool. It reads the BIOS or UEFI firmware that your PC allows it to access and saves it as a `.rom` file. Use it to make a firmware backup or capture a ROM for diagnostics.
 
-[Download ROM-BIOS Public](https://github.com/essquireo0o/rom-bios-public/releases/latest) · [Contact Nick](https://toughbookbios.com/contact-us/)
+[Download ING-BIOS-DUMP.exe](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest/download/ING-BIOS-DUMP.exe) · [Release notes and SHA-256 checksum](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest)
 
-## Get started
+## How to dump your BIOS to a ROM file
 
-1. Download `ROM-BIOS-Public.exe` from Releases.
-2. Run it on the Windows PC you want to back up. Administrator access may be required.
-3. Choose **DUMP BIOS ROM** and select a destination, or choose **Back up everything** for additional firmware data.
-4. Read the coverage report. Hardware protections can limit reads to a BIOS region or prevent a dump; a saved file is not necessarily a complete flash-chip image.
+1. Download and run `ING-BIOS-DUMP.exe` on the Windows PC you want to back up. You may need administrator permissions.
+2. Choose **DUMP BIOS ROM** and select a destination.
+3. Check the coverage report to see which regions were read. Use **Back up everything** if you also want the additional firmware information supported on your PC.
 
-No separate .NET installation is required. Keep firmware backups private: they can contain device identifiers and configuration data.
-
-## Public edition
-
-Password-hash extraction is not included: the extraction button, command-line entry point, automatic extraction during backups, and extraction implementation have been removed from this build. SHA-256 file checksums remain available to verify backup integrity; they are not password hashes.
+No separate .NET installation is required. Firmware protections, reader compatibility and permissions determine what can be read. A partial dump or diagnostic fallback does not represent the full flash chip.
 
 ## Command line
 
 ```cmd
-ROM-BIOS-Public.exe --help
-ROM-BIOS-Public.exe --auto --out "C:\BIOS-Backups" --zip
-ROM-BIOS-Public.exe --verify "C:\BIOS-Backups\backup.rom"
+ING-BIOS-DUMP.exe --help
+ING-BIOS-DUMP.exe --auto --out "C:\BIOS-Backups" --zip
+ING-BIOS-DUMP.exe --verify "C:\BIOS-Backups\backup.rom"
 ```
 
-## Compatibility
+## Verify your download
 
-Windows x64. Read support depends on the firmware, available reader tools, permissions and hardware protections. No guarantee of compatibility with every Toughbook or Dell model.
+Compare the SHA-256 digest from `Get-FileHash .\ING-BIOS-DUMP.exe -Algorithm SHA256` with `ING-BIOS-DUMP.exe.sha256` on the release page.
 
-## Downloads and verification
+## Support and compatibility
 
-Releases include the portable executable and its SHA-256 checksum. This repository distributes public releases and documentation; it does not contain the private extractor source or customer firmware dumps.
-
-## Support
-
-Visit [Toughbook BIOS](https://toughbookbios.com/contact-us/) and include your model, BIOS version and the tool error. Do not post firmware dumps or passwords in public issues.
-
-## BIOS password recovery service — Nick Squires
-
-**All Toughbook models welcome. Panasonic Toughbooks are my specialty, and I can also assess BIOS ROMs from other manufacturers.** Have a Dell, HP, Lenovo or another machine? [Contact me at ToughbookBIOS.com](https://toughbookbios.com/contact/) with the exact model, firmware version and details of the issue so I can review the case.
-
-I work with individual owners, repair shops, refurbishers and fleet operators. Contact me before purchasing a service or sending a ROM. Recovery depends on the particular firmware and the data available; accepting a model for service is not a guarantee for every individual case.
-
-The **public ROM-BIOS program creates backups**. Password-hash extraction is not part of this download. Recovery analysis is a separate service provided by Nick.
-
-[Discuss your machine](https://toughbookbios.com/contact/) · [How the service works](https://toughbookbios.com/how-it-works/) · [Service pricing](https://toughbookbios.com/pricing-and-what-you-get/) · [Download the backup tool](https://toughbookbios.com/rom-bios/)
+The utility runs on Windows x64. Read support varies by model, including Panasonic Toughbook, Dell, HP and Lenovo systems. For help, [contact Toughbook BIOS](https://toughbookbios.com/contact-us/) with the full model, BIOS version and any error. Keep firmware dumps private because they can contain device identifiers and configuration data.
 
 ## Panasonic model directory
 
@@ -124,7 +105,7 @@ All Toughbook models and Mk revisions are welcome for inquiry, including models 
 
 ### Mobile and handheld models — contact first
 
-These products use different platforms and lock mechanisms. The Windows BIOS backup program is not presented as an Android or handheld unlocking tool. Contact Nick to discuss the device and available options.
+These products use different platforms and lock mechanisms. Contact Nick to discuss these devices and available options.
 
 | Model | Device inquiry |
 |---|---|

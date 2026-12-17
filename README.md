@@ -1,18 +1,38 @@
 # ING-BIOS-DUMP — Dump BIOS or UEFI to a ROM File on Windows
 
-**ING-BIOS-DUMP** is a portable Windows x64 BIOS dump tool. It reads the BIOS or UEFI firmware that your PC allows it to access and saves it as a `.rom` file. Use it to make a firmware backup or capture a ROM for diagnostics.
+**ING-BIOS-DUMP** is a portable Windows x64 utility for dumping the BIOS or UEFI firmware from a PC into a `.rom` file. Use it to make a firmware backup before service, record the firmware currently on your machine, or collect a ROM file and log for troubleshooting. Run it on the PC whose BIOS you want to read.
 
-[Download ING-BIOS-DUMP.exe](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest/download/ING-BIOS-DUMP.exe) · [Release notes and SHA-256 checksum](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest)
+[**Download ING-BIOS-DUMP.exe**](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest/download/ING-BIOS-DUMP.exe) · [Release notes and SHA-256 checksum](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest)
+
+## What you need
+
+- A Windows x64 PC that boots into Windows.
+- Permission to read the firmware on that PC. A firmware reader may require administrator access.
+- A writable destination folder for the ROM file and diagnostic output.
+
+The app is portable and requires no separate .NET installation. It reads firmware for backup and diagnostics. Flashing or updating firmware is a separate operation.
 
 ## How to dump your BIOS to a ROM file
 
-1. Download and run `ING-BIOS-DUMP.exe` on the Windows PC you want to back up. You may need administrator permissions.
-2. Choose **DUMP BIOS ROM** and select a destination.
-3. Check the coverage report to see which regions were read. Use **Back up everything** if you also want the additional firmware information supported on your PC.
+1. Download and open `ING-BIOS-DUMP.exe` on the PC you want to back up.
+2. Click **DUMP BIOS ROM** and choose the name and destination for your `.rom` file.
+3. Wait for the result and check the coverage report. Keep the report with the file so you know which firmware regions were captured.
+4. Use **Back up everything** when you also want the firmware information Windows and the available readers can collect.
 
-No separate .NET installation is required. Firmware protections, reader compatibility and permissions determine what can be read. A partial dump or diagnostic fallback does not represent the full flash chip.
+Keep a copy of the original dump. Note the computer model, BIOS version, and backup date so you can identify it later.
+
+## How to read the result
+
+| Result | What to check |
+| --- | --- |
+| A ROM file and coverage report | Review the reported regions before relying on it as a full firmware backup. |
+| A partial or unverified image | Keep the file and log for diagnosis. Full-chip coverage is still unconfirmed. |
+| A `.fallback-…` folder | The tool could not confirm a ROM dump. The folder can contain system information, SMBIOS data, UEFI variables Windows can read, and a manifest of what was available. |
+| A reader error or no confirmed ROM | Save the `.dump-tool.log`. The log and the full model number help narrow down whether the reader, permissions, or firmware protections limited the read. |
 
 ## Command line
+
+Open Command Prompt in the folder containing the executable.
 
 ```cmd
 ING-BIOS-DUMP.exe --help
@@ -20,13 +40,28 @@ ING-BIOS-DUMP.exe --auto --out "C:\BIOS-Backups" --zip
 ING-BIOS-DUMP.exe --verify "C:\BIOS-Backups\backup.rom"
 ```
 
+Use `--auto` to run a backup from the command line and `--zip` to save a ZIP alongside the backup folder. Point `--verify` at the actual ROM file to check what the image contains.
+
 ## Verify your download
 
-Compare the SHA-256 digest from `Get-FileHash .\ING-BIOS-DUMP.exe -Algorithm SHA256` with `ING-BIOS-DUMP.exe.sha256` on the release page.
+Run this in PowerShell from the download folder.
 
-## Support and compatibility
+```powershell
+Get-FileHash .\ING-BIOS-DUMP.exe -Algorithm SHA256
+```
 
-The utility runs on Windows x64. Read support varies by model, including Panasonic Toughbook, Dell, HP and Lenovo systems. For help, [contact Toughbook BIOS](https://toughbookbios.com/contact-us/) with the full model, BIOS version and any error. Keep firmware dumps private because they can contain device identifiers and configuration data.
+Compare the resulting digest with the one published in [`ING-BIOS-DUMP.exe.sha256`](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest/download/ING-BIOS-DUMP.exe.sha256).
+
+## Compatibility and common questions
+
+**Will it dump my entire BIOS chip?**  
+That depends on the PC, firmware protections, and the available reader. Some systems expose the full flash image. Others expose individual regions or block the read. The coverage report is the best place to check your result.
+
+**Will it work on my Toughbook, Dell, HP, or Lenovo?**  
+The app runs on Windows x64 and firmware read support varies by model and BIOS revision. Use your full model number when asking about compatibility. The Panasonic directory below includes common Toughbook and Toughpad models.
+
+**What should I send for troubleshooting?**  
+Start with the full model, BIOS version, the exact error, and whether the tool produced a ROM file or a diagnostic folder. [Contact Toughbook BIOS privately](https://toughbookbios.com/contact-us/) for support. Keep firmware dumps out of public issues because they can contain hardware identifiers and configuration data.
 
 ## Panasonic model directory
 

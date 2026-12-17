@@ -2,7 +2,10 @@
 
 **ING-BIOS-DUMP** is a portable Windows x64 utility for dumping the BIOS or UEFI firmware from a PC into a `.rom` file. Use it to make a firmware backup before service, record the firmware currently on your machine, or collect a ROM file and log for troubleshooting. Run it on the PC whose BIOS you want to read.
 
-[**Download ING-BIOS-DUMP.exe**](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest/download/ING-BIOS-DUMP.exe) · [Release notes and SHA-256 checksum](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest)
+> **WINDOWS DOWNLOAD (64-bit)**  
+> [**Download ING-BIOS-DUMP.zip**](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest/download/ING-BIOS-DUMP.zip) · [Direct EXE](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest/download/ING-BIOS-DUMP.exe) · [Release notes and SHA-256 checksum](https://github.com/essquireo0o/ING-BIOS-DUMP/releases/latest)
+>
+> Extract the ZIP, then open the portable `ING-BIOS-DUMP.exe`.
 
 ## What you need
 
@@ -14,7 +17,7 @@ The app is portable and requires no separate .NET installation. It reads firmwar
 
 ## How to dump your BIOS to a ROM file
 
-1. Download and open `ING-BIOS-DUMP.exe` on the PC you want to back up.
+1. Download the ZIP, extract it, and run `ING-BIOS-DUMP.exe` on the PC you want to back up. The direct EXE is also available.
 2. Click **DUMP BIOS ROM** and choose the name and destination for your `.rom` file.
 3. Wait for the result and check the coverage report. Keep the report with the file so you know which firmware regions were captured.
 4. Use **Back up everything** when you also want the firmware information Windows and the available readers can collect.
